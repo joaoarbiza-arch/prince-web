@@ -294,7 +294,7 @@ function drawCart(){
   $('items').innerHTML=ids.length?ids.map(id=>{const p=byId[id];if(!p)return'';t+=(p[2]||0)*cart[id];if(!p[2])u++;n+=cart[id];return `<div class="it"><div><div class="nm">${esc(p[0])}</div><div class="sub">${esc(p[1])} · ${p[2]?fmt(p[2])+' c/u':'precio a consultar'}</div></div><div class="qty"><button data-d="-1" data-id="${esc(id)}" aria-label="Quitar uno">−</button><span>${cart[id]}</span><button data-d="1" data-id="${esc(id)}" aria-label="Agregar uno">+</button></div></div>`}).join(''):'<p class="empty">Todavía no agregaste repuestos.</p>';
   $('count').textContent=n;$('total').textContent=fmt(t);$('tnote').hidden=!u;
   const lines=ids.map(id=>{const p=byId[id];return p?`• ${cart[id]} x ${p[0]} (${p[1]})${p[2]?' – '+fmt(p[2]*cart[id]):''}`:''}).filter(Boolean);
-  const msg=`Hola Prince Repuestos, quiero hacer este pedido:\n${lines.join('\n')}\nTotal: ${fmt(t)}${u?' (más los repuestos a consultar)':''}`+($('name').value?`\nNombre: ${$('name').value}`:'')+($('car').value?`\nVehículo: ${$('car').value}`:'');
+  const msg=`Hola Prince Repuestos, quiero hacer este pedido:\n${lines.join('\n')}\nTotal: ${fmt(t)}${u?' (más los repuestos a consultar)':''}`+($('name').value?`\nNombre: ${$('name').value}`:'')+($('car').value?`\nVehículo: ${$('car').value}`:'')+(ids.length?`\n\nRef. del pedido (para el local): ${location.origin}/pedido#${ids.map(id=>cart[id]+'-'+id.replace(/^PR-/,'')).join('.')}`:'');
   $('send').href=`https://wa.me/${WA}?text=${encodeURIComponent(msg)}`;
   $('send').setAttribute('aria-disabled',ids.length?'false':'true');
   save();

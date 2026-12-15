@@ -2,7 +2,7 @@
 
 Web de Rectificaciones Prince (Garibaldi 231, Artigas, Uruguay): catálogo de repuestos con pedido por WhatsApp (099 425 450) y servicio de rectificación de motores.
 
-Es un sitio estático, sin programas ni base de datos:
+Es un sitio casi estático: los archivos de abajo, más un pequeño programa (`worker.js`) que traduce los pedidos a códigos de Selvir.
 
 | Archivo | Qué es |
 | --- | --- |
@@ -10,6 +10,8 @@ Es un sitio estático, sin programas ni base de datos:
 | `catalogo.json` | La lista de repuestos: `[descripción, código PR-…, precio UYU, categoría, en stock 0/1, marca]`. |
 | `_headers` | Ajustes de caché para Cloudflare Pages o Netlify. |
 | `robots.txt` | Permite que Google indexe la web. |
+| `pedido.html` | Página privada (con PIN) que muestra los códigos de Selvir de un pedido. |
+| `worker.js`, `wrangler.jsonc` | El programa de Cloudflare que sirve la web y hace la traducción. |
 
 ## Publicar (Cloudflare Pages, gratis)
 
@@ -24,3 +26,14 @@ Cada vez que cambie algo en este repositorio, la web se actualiza sola en uno o 
 ## Actualizar precios o productos
 
 Reemplazá `catalogo.json` por la versión nueva (en GitHub: abrir el archivo, ícono de lápiz o **Add file → Upload files**). No cambies los códigos `PR-…`: se usan para convertir los pedidos a códigos reales.
+
+## Pedidos con códigos de Selvir
+
+Cada pedido que llega por WhatsApp trae al final un link **Ref. del pedido**. Al tocarlo se abre `/pedido` con los códigos de Selvir listos para copiar. La primera vez pide el PIN; después lo recuerda en ese celular.
+
+Para que funcione hay que cargar dos secretos en Cloudflare (**Workers & Pages → prince-repuestos → Settings → Variables and Secrets → Add**, tipo *Secret*):
+
+- `CLAVE`: la clave de traducción (la misma de la página privada de códigos).
+- `PIN`: el PIN que quieras usar para abrir los pedidos.
+
+Nunca escribas la clave ni el PIN en este repositorio: es público.
