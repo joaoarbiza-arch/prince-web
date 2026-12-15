@@ -6,12 +6,12 @@ Es un sitio casi estático: los archivos de abajo, más un pequeño programa (`w
 
 | Archivo | Qué es |
 | --- | --- |
-| `index.html` | La página completa (diseño, buscador, carrito, contacto). |
-| `catalogo.json` | La lista de repuestos: `[descripción, código PR-…, precio UYU, categoría, en stock 0/1, marca]`. |
-| `_headers` | Ajustes de caché para Cloudflare Pages o Netlify. |
-| `robots.txt` | Permite que Google indexe la web. |
-| `pedido.html` | Página privada (con PIN) que muestra los códigos de Selvir de un pedido. |
-| `worker.js`, `wrangler.jsonc` | El programa de Cloudflare que sirve la web y hace la traducción. |
+| `public/index.html` | La página completa (diseño, buscador, carrito, contacto). |
+| `public/catalogo.json` | La lista de repuestos: `[descripción, código PR-…, precio UYU, categoría, en stock 0/1, marca]`. |
+| `public/_headers` | Ajustes de caché para Cloudflare Pages o Netlify. |
+| `public/robots.txt` | Permite que Google indexe la web. |
+| `public/pedido.html` | Página privada (con PIN) que muestra los códigos de Selvir de un pedido. |
+| `worker.js`, `wrangler.toml`, `package.json` | El programa de Cloudflare que sirve la web y hace la traducción. |
 
 ## Publicar (Cloudflare Pages, gratis)
 
@@ -25,7 +25,7 @@ Cada vez que cambie algo en este repositorio, la web se actualiza sola en uno o 
 
 ## Actualizar precios o productos
 
-Reemplazá `catalogo.json` por la versión nueva (en GitHub: abrir el archivo, ícono de lápiz o **Add file → Upload files**). No cambies los códigos `PR-…`: se usan para convertir los pedidos a códigos reales.
+Reemplazá `public/catalogo.json` por la versión nueva (en GitHub: abrir el archivo, ícono de lápiz o **Add file → Upload files**). No cambies los códigos `PR-…`: se usan para convertir los pedidos a códigos reales.
 
 ## Pedidos con códigos de Selvir
 
