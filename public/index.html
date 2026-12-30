@@ -63,9 +63,16 @@ header .wrap{display:flex;align-items:center;gap:14px;min-height:70px}
 .steps{list-style:none;margin:16px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:10px 26px;color:var(--mute);font-size:14px}
 .steps li{display:flex;align-items:center;gap:8px}
 .steps svg{flex:none}
-.filters{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px;margin-top:20px;display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(0,1fr) auto;gap:12px;align-items:end}
-@media(max-width:900px){.filters{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.filters .q{grid-column:1/-1}}
-@media(max-width:520px){.filters{grid-template-columns:minmax(0,1fr)}}
+.filters{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px;margin-top:20px;display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr) auto;gap:12px;align-items:end}
+.tabs{display:flex;gap:6px;margin-top:20px}
+.tab{background:#fff;border:1px solid var(--line);border-bottom:0;border-radius:12px 12px 0 0;color:var(--mute);font-weight:700;font-size:15px;min-height:48px;padding:8px 18px}
+.tab[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:var(--y)}
+.tabs+.filters{margin-top:0;border-top:3px solid var(--navy);border-top-left-radius:0}
+.filters.veh{grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.4fr) auto}
+.hint{grid-column:1/-1;margin:0;font-size:13px;color:var(--mute)}
+.f select:disabled{opacity:.6;cursor:default}
+@media(max-width:900px){.filters,.filters.veh{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.filters .q{grid-column:1/-1}}
+@media(max-width:520px){.filters,.filters.veh{grid-template-columns:minmax(0,1fr)}.tab{flex:auto;padding:8px 10px;font-size:14px}}
 .f label{display:block;font-size:12px;font-weight:600;color:var(--mute);margin-bottom:6px}
 .f input,.f select{width:100%;min-height:46px;border:1px solid var(--line);border-radius:8px;background:var(--navy);color:var(--y);padding:0 12px}
 .f input::placeholder{color:#8fa0c7}
@@ -80,12 +87,14 @@ header .wrap{display:flex;align-items:center;gap:14px;min-height:70px}
 </style>
 <section class="hero" id="catalogo"><div class="wrap">
   <h1>Repuestos para todas las marcas</h1>
-  <p class="lead">Buscá por nombre o código, mirá precio y disponibilidad, y mandanos tu pedido por WhatsApp.</p>
-  <form class="filters" id="ff" role="search" onsubmit="return false">
-    <div class="f q"><label for="q">Buscar repuesto</label><input id="q" type="search" placeholder="Descripción o código, ej: amortiguador corolla" autocomplete="off"></div>
-    <div class="f"><label for="brand">Marca</label><select id="brand"><option value="">Todas las marcas</option></select></div>
-    <div class="f"><label for="cat">Categoría</label><select id="cat"><option value="">Todas las categorías</option></select></div>
+  <p class="lead">Buscá por tu vehículo, por nombre o por código, mirá precio y disponibilidad, y mandanos tu pedido por WhatsApp.</p>
+  <div class="tabs" role="group" aria-label="Cómo buscar"><button type="button" class="tab" id="tabV" aria-pressed="true">Por vehículo</button><button type="button" class="tab" id="tabT" aria-pressed="false">Por nombre o código</button></div>
+  <form class="filters veh" id="ff" role="search" onsubmit="return false">
+    <div class="f" id="fb"><label for="brand">Marca</label><select id="brand"><option value="">Todas las marcas</option></select></div>
+    <div class="f" id="fm"><label for="model">Modelo</label><select id="model" disabled><option value="">Elegí primero la marca</option></select></div>
+    <div class="f q" id="fq"><label for="q" id="ql">Buscar repuesto</label><input id="q" type="search" placeholder="Ej: paragolpe" autocomplete="off"></div>
     <div class="opts"><label class="chk"><input type="checkbox" id="stock"> Solo disponibles</label><button type="button" class="clear" id="clear">Limpiar</button></div>
+    <p class="hint" id="hint">El número al lado del modelo es el año. Fijate que coincida con el de tu vehículo.</p>
   </form>
   <ul class="steps"><li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#ffd400" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>Buscá tu repuesto</li><li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#ffd400" stroke-width="2.2" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Agregalo a tu pedido</li><li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#ffd400" stroke-width="2.2" aria-hidden="true"><path d="M4 20l1.5-4.5A8 8 0 1 1 8.5 18.5z"/></svg>Envialo por WhatsApp</li></ul>
 </div></section>
@@ -115,12 +124,7 @@ th.r{text-align:right}
 .add.on{background:transparent;color:var(--y);border:1px solid var(--y)}
 .start{text-align:center;padding:50px 16px;background:var(--panel);border:1px dashed var(--line);border-radius:12px}.start h3{font-size:28px;margin:10px 0 6px}.start p{margin:0 auto;max-width:46ch;color:var(--mute)}
 .sh{font-size:28px;margin:6px 0 12px}
-.sh+.tiles{margin-bottom:28px}
-.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px;margin-bottom:28px}
-.tile{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px;min-height:88px;text-align:left;color:var(--y2);display:flex;flex-direction:column;justify-content:space-between;gap:8px;transition:border-color .15s,background .15s}
-.tile b{font-family:"Barlow Condensed";font-size:23px;color:var(--y);line-height:1.05}
-.tile span{font-size:13px;color:var(--mute)}
-.tile:hover{border-color:var(--y);background:var(--panel2)}
+.more{margin:16px 0 0;text-align:center;color:var(--mute);font-size:14px}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 .chip{background:var(--navy);border:1px solid var(--line);color:var(--y2);border-radius:999px;min-height:40px;padding:0 14px;font-size:14px;font-weight:600}
 .chip:hover{border-color:var(--y);color:var(--y)}
@@ -150,8 +154,9 @@ th.r{text-align:right}
     <thead><tr><th>Código</th><th>Descripción</th><th>Disponibilidad</th><th class="r">Precio</th><th></th></tr></thead>
     <tbody id="rows"><tr><td colspan="5" class="empty">Cargando catálogo…</td></tr></tbody>
   </table></div>
-  <div class="pg" id="pg" hidden><button id="prev">← Anterior</button><span id="pinfo"></span><button id="next">Siguiente →</button></div></div>
-  <div id="start"><h2 class="sh">Elegí una categoría</h2><div class="tiles" id="tiles"><p class="loading" id="loadmsg" role="status">Cargando catálogo…</p></div><h2 class="sh">Marcas más buscadas</h2><div class="chips" id="chips"></div></div>
+  <div class="pg" id="pg" hidden><button id="prev">← Anterior</button><span id="pinfo"></span><button id="next">Siguiente →</button></div>
+  <p class="more" id="more" hidden><span id="moreT"></span> <button type="button" class="clear" id="moreB">Verlos</button></p></div>
+  <div id="start"><h2 class="sh">Elegí la marca de tu vehículo</h2><div class="chips" id="chips"><p class="loading" id="loadmsg" role="status">Cargando catálogo…</p></div></div>
   <div class="ask">
     <div><h3>¿No encontrás tu repuesto?</h3><p>Escribinos marca, modelo y año del vehículo y lo conseguimos.</p></div>
     <a class="wa" id="askLink" href="#">Consultar por WhatsApp · 099 425 450</a>
@@ -247,7 +252,7 @@ footer b{color:var(--y)}
 .dact{display:flex;gap:6px;align-items:center}
 .vac{background:none;border:1px solid var(--line);color:var(--mute);border-radius:8px;min-height:38px;padding:0 10px;font-size:13px}
 .hero,main,.band,.drawer{--y2:#1b2b4b;--mute:#5b6884;--line:#cfd6e2;--panel:#fff;--panel2:#eef2f8;color:var(--y2)}
-.hero h1,main h2,main h3,.band h2,.band h3,.drawer h2,.tile b,.pr,.tot,.card a,.x{color:var(--navy)}
+.hero h1,main h2,main h3,.band h2,.band h3,.drawer h2,.pr,.tot,.card a,.x{color:var(--navy)}
 .f input,.f select,.df input{background-color:#fff;color:var(--navy)}
 .f select option{background:#fff;color:var(--navy)}
 .f input::placeholder,.df input::placeholder{color:#7a869e}
@@ -255,12 +260,12 @@ footer b{color:var(--y)}
 th{background:var(--panel2);color:var(--mute)}
 .st.ok{color:#138a4a}
 .chip{background:#fff}.chip:hover{border-color:var(--navy);color:var(--navy)}
-.tile:hover{border-color:var(--navy)}
 .pg button{color:var(--navy)}
 .add.on{color:var(--navy);border-color:var(--navy)}
 .qty{color:var(--navy)}.qty button{background:#fff;color:var(--navy)}
 .steps svg,.gear{stroke:var(--navy)}
 </style>
+<script src="vehiculos.js"></script>
 <script>
 {
 const WA='59899425450',PAGE=50;
@@ -272,17 +277,25 @@ const norm=s=>s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
 let cart={};try{cart=JSON.parse(localStorage.getItem('prince-cart')||'{}')}catch(e){}
 const save=()=>{try{localStorage.setItem('prince-cart',JSON.stringify(cart))}catch(e){}};
 
+let mode='v';
+const REST='*';
+const nf=n=>n.toLocaleString('es-UY');
 function filter(){
-  const ws=norm($('q').value.trim()).split(/\s+/).filter(Boolean),b=$('brand').value,c=$('cat').value,s=$('stock').checked,o=$('sort').value;
-  const on=ws.length||b||c||s;$('res').hidden=$('rh').hidden=!on;$('start').hidden=!!on;
-  list=!on?[]:P.filter(p=>(!b||p[5]===b)&&(!c||p[3]===c)&&(!s||p[4])&&ws.every(w=>p[6].includes(w)));
+  const ws=norm($('q').value.trim()).split(/\s+/).filter(Boolean),b=$('brand').value,m=$('model').value,s=$('stock').checked,o=$('sort').value,v=mode==='v';
+  const on=ws.length||b||s;$('res').hidden=$('rh').hidden=!on;$('start').hidden=!!on;
+  const ix=v&&b?Vehiculos.index(P,b):null;
+  const base=!ix?P:m===REST?ix.rest:m?ix.models.get(m)||[]:ix.all;
+  const ok=p=>(v||!b||p[5]===b)&&(!s||p[4])&&ws.every(w=>p[6].includes(w));
+  list=on?base.filter(ok):[];
+  const r=ix&&m&&m!==REST?ix.rest.filter(ok).length:0;
+  $('more').hidden=!r;$('moreT').textContent=`Además hay ${nf(r)} ${r===1?'repuesto':'repuestos'} de ${b} que no ${r===1?'dice':'dicen'} para qué modelo ${r===1?'es':'son'}.`;
   if(o==='pa')list.sort((x,y)=>(x[2]||1e12)-(y[2]||1e12));else if(o==='pd')list.sort((x,y)=>y[2]-x[2]);
   page=0;draw();
 }
 function draw(){
   const pages=Math.max(1,Math.ceil(list.length/PAGE));
-  const b=$('brand').value,c=$('cat').value;
-  $('title').firstChild.textContent=[c,b].filter(Boolean).join(' · ')||'Catálogo';
+  const b=$('brand').value,m=mode==='v'?$('model').value:'';
+  $('title').firstChild.textContent=[b,m===REST?'sin modelo indicado':m].filter(Boolean).join(' ')||'Catálogo';
   $('n').textContent=list.length===1?'1 resultado':list.length.toLocaleString('es-UY')+' resultados';
   const sl=list.slice(page*PAGE,page*PAGE+PAGE);
   $('rows').innerHTML=sl.length?sl.map(p=>`<tr><td class="cd">${esc(p[1])}</td><td class="ds"><b>${esc(p[0])}</b><span>${esc(p[5])} · ${esc(p[3])}</span></td><td class="st ${p[4]?'ok':'no'}">${p[4]?'● Disponible':'Consultar stock'}</td><td class="pr">${p[2]?fmt(p[2]):'Consultar'}</td><td class="ac"><button class="add${cart[p[1]]?' on':''}" data-id="${esc(p[1])}">${cart[p[1]]?'✓ En pedido ('+cart[p[1]]+')':'+ Agregar'}</button></td></tr>`).join(''):'<tr><td colspan="5" class="empty">No encontramos ese repuesto. Probá con otra palabra o consultanos por WhatsApp.</td></tr>';
@@ -302,17 +315,42 @@ function drawCart(){
 $('rectLink').href=`https://wa.me/${WA}?text=${encodeURIComponent('Hola Rectificaciones Prince, quiero pedir presupuesto para rectificar un motor: ')}`;
 $('askLink').href=`https://wa.me/${WA}?text=${encodeURIComponent('Hola Prince Repuestos, estoy buscando un repuesto para mi vehículo: ')}`;
 let tm;$('q').addEventListener('input',()=>{clearTimeout(tm);tm=setTimeout(filter,220)});
-['brand','cat','stock','sort'].forEach(i=>$(i).addEventListener('change',filter));
-$('clear').addEventListener('click',()=>{$('q').value='';$('brand').value='';$('cat').value='';$('stock').checked=false;$('sort').value='';filter()});
+['model','stock','sort'].forEach(i=>$(i).addEventListener('change',filter));
+$('brand').addEventListener('change',()=>{fillModels();filter()});
+const byName=(a,b)=>a.localeCompare(b,'es',{numeric:true});
+const opt=(v,n,t)=>`<option value="${esc(v)}">${esc(t||v)}${n==null?'':` (${nf(n)})`}</option>`;
+function fillBrands(){
+  const cur=$('brand').value;let h;
+  if(mode==='v')h='<option value="">Elegí la marca</option>'+[...Vehiculos.brands].sort(byName).map(b=>opt(b)).join('');
+  else{const m={};for(const p of P)m[p[5]]=(m[p[5]]||0)+1;h='<option value="">Todas las marcas</option>'+Object.keys(m).sort(byName).map(b=>opt(b,m[b])).join('')}
+  $('brand').innerHTML=h;$('brand').value=cur;if($('brand').selectedIndex<0)$('brand').value='';
+}
+function fillModels(){
+  const b=$('brand').value,s=$('model');s.disabled=mode!=='v'||!b||!P.length;
+  if(s.disabled){s.innerHTML='<option value="">Elegí primero la marca</option>';return}
+  const ix=Vehiculos.index(P,b);
+  s.innerHTML='<option value="">Todos los modelos</option>'+[...ix.models].sort((x,y)=>byName(x[0],y[0])).map(([m,l])=>opt(m,l.length)).join('')+(ix.rest.length&&ix.models.size?opt(REST,ix.rest.length,'Sin modelo indicado'):'');
+}
+function setMode(m){
+  mode=m;const v=m==='v',f=$('ff');
+  $('tabV').setAttribute('aria-pressed',v);$('tabT').setAttribute('aria-pressed',!v);
+  f.classList.toggle('veh',v);$('fm').hidden=$('hint').hidden=!v;
+  f.insertBefore($('fq'),v?$('fm').nextSibling:$('fb'));
+  $('ql').textContent=v?'¿Qué repuesto buscás?':'Buscar repuesto';
+  $('q').placeholder=v?'Ej: paragolpe':'Descripción o código, ej: amortiguador corolla';
+  if(P.length){fillBrands();fillModels();filter()}
+}
+$('tabV').addEventListener('click',()=>setMode('v'));
+$('tabT').addEventListener('click',()=>setMode('t'));
+$('moreB').addEventListener('click',()=>{$('model').value=REST;filter();top()});
+$('clear').addEventListener('click',()=>{$('q').value='';$('brand').value='';fillModels();$('stock').checked=false;$('sort').value='';filter()});
 const top=()=>document.querySelector('.rh').scrollIntoView({block:'start'});
 $('prev').addEventListener('click',()=>{if(page>0){page--;draw();top()}});
 $('next').addEventListener('click',()=>{page++;draw();top()});
 let tt;const toast=p=>{const t=$('toast');t.innerHTML=`<span>Agregado: ${esc(p[0])}</span><button type="button" id="tOpen">Ver pedido</button>`;t.hidden=false;clearTimeout(tt);tt=setTimeout(()=>t.hidden=true,3500)};
 $('toast').addEventListener('click',e=>{if(e.target.id==='tOpen'){$('toast').hidden=true;openCart()}});
 $('rows').addEventListener('click',e=>{const b=e.target.closest('.add');if(!b)return;cart[b.dataset.id]=(cart[b.dataset.id]||0)+1;drawCart();draw();toast(byId[b.dataset.id])});
-const pick=(k,v)=>{$(k).value=v;filter();setTimeout(()=>$('rh').scrollIntoView({block:'start'}),30)};
-$('tiles').addEventListener('click',e=>{const b=e.target.closest('.tile');if(b)pick('cat',b.dataset.v)});
-$('chips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(b)pick('brand',b.dataset.v)});
+$('chips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;setMode('v');$('brand').value=b.dataset.v;fillModels();filter();$('ff').scrollIntoView({block:'start'});$('model').focus({preventScroll:true})});
 $('empty').addEventListener('click',()=>{cart={};drawCart();draw()});
 $('items').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const id=b.dataset.id;cart[id]=Math.max(0,(cart[id]||0)+ +b.dataset.d);if(!cart[id])delete cart[id];drawCart();draw()});
 ['name','car'].forEach(i=>$(i).addEventListener('input',drawCart));
@@ -326,13 +364,9 @@ const MB=n=>(n/1048576).toLocaleString('es-UY',{minimumFractionDigits:1,maximumF
 async function load(){const r=await fetch('catalogo.json');if(!r.ok)throw new Error(r.status);const tot=+r.headers.get('content-length')||0,rd=r.body&&r.body.getReader&&r.body.getReader();if(!rd)return r.json();const ch=[];let got=0;for(;;){const {done,value}=await rd.read();if(done)break;ch.push(value);got+=value.length;$('loadmsg').textContent=`Cargando catálogo… ${MB(got)}`+(tot&&tot>=got?` de ${MB(tot)} MB`:' MB')}const b=new Uint8Array(got);let o=0;for(const c of ch){b.set(c,o);o+=c.length}return JSON.parse(new TextDecoder().decode(b))}
 load().then(d=>{
   P=d.map(p=>{p[6]=norm(p[0]+' '+p[1]+' '+p[5]);return p});for(const p of P)byId[p[1]]=p;
-  const opts=(k,all)=>{const m={};for(const p of P)m[p[k]]=(m[p[k]]||0)+1;return Object.keys(m).sort((a,b)=>a.localeCompare(b,'es')).map(x=>`<option value="${esc(x)}">${esc(x)} (${m[x].toLocaleString('es-UY')})</option>`).join('')};
-  $('brand').innerHTML='<option value="">Todas las marcas</option>'+opts(5);
-  $('cat').innerHTML='<option value="">Todas las categorías</option>'+opts(3);
   const cnt=k=>{const m={};for(const p of P)m[p[k]]=(m[p[k]]||0)+1;return Object.entries(m).sort((a,b)=>b[1]-a[1])};
-  $('tiles').innerHTML=cnt(3).map(([c,n])=>`<button type="button" class="tile" data-v="${esc(c)}"><b>${esc(c)}</b><span>${n===1?'1 repuesto':n.toLocaleString('es-UY')+' repuestos'}</span></button>`).join('');
-  $('chips').innerHTML=cnt(5).filter(([b])=>!/^Varias/.test(b)).slice(0,20).map(([b])=>`<button type="button" class="chip" data-v="${esc(b)}">${esc(b)}</button>`).join('');
-  filter();drawCart();
+  $('chips').innerHTML=cnt(5).filter(([b])=>Vehiculos.brands.includes(b)).slice(0,20).map(([b])=>`<button type="button" class="chip" data-v="${esc(b)}">${esc(b)}</button>`).join('');
+  setMode(mode);drawCart();
 }).catch(()=>{const l=$('loadmsg');if(l)l.textContent='No se pudo cargar el catálogo. Recargá la página.';$('res').hidden=false;$('start').hidden=true;$('rows').innerHTML='<tr><td colspan="5" class="empty">No se pudo cargar el catálogo. Recargá la página.</td></tr>'});
 }
 </script>
