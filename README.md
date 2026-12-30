@@ -7,6 +7,7 @@ Es un sitio casi estático: los archivos de abajo, más un pequeño programa (`w
 | Archivo | Qué es |
 | --- | --- |
 | `public/index.html` | La página completa (diseño, buscador, carrito, contacto). |
+| `public/vehiculos.js` | Las marcas y modelos de la pestaña "Por vehículo". El modelo se reconoce leyendo la descripción del repuesto; para sumar un modelo, agregalo a la lista de su marca. |
 | `public/catalogo.json` | La lista de repuestos: `[descripción, código PR-…, precio UYU, categoría, en stock 0/1, marca]`. |
 | `public/_headers` | Ajustes de caché para Cloudflare Pages o Netlify. |
 | `public/robots.txt` | Permite que Google indexe la web. |
